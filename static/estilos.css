@@ -1,0 +1,111 @@
+/* ===== Diseño panel financiero moderno =====
+   Tarjetas blancas, números grandes, barras de progreso y etiquetas de color.
+   Adaptable a celular. Colores: pizarra, verde, rojo y azul. */
+
+/* Reset base */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: #1f2937; background: #f3f4f6; line-height: 1.5; }
+
+/* Encabezado */
+.encabezado { background: #111827; color: #fff; padding: 1rem 1.25rem; }
+.encabezado-contenido { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 1.5rem; }
+.marca { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; color: #fff; text-decoration: none; }
+.marca:hover { opacity: 0.9; }
+.navegacion { margin-left: auto; display: flex; gap: 1rem; flex-wrap: wrap; }
+.nav-link { color: #9ca3af; text-decoration: none; padding: 0.5rem 0.875rem; border-radius: 0.5rem; font-weight: 600; font-size: 0.95rem; }
+.nav-link:hover { color: #fff; background: #374151; }
+.nav-link.activo { color: #fff; background: #2563eb; }
+
+/* Contenedor principal */
+.contenido { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1.25rem; }
+
+/* Tarjetas */
+.tarjeta { background: #fff; border-radius: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 1.25rem; margin-bottom: 1.25rem; }
+.tarjeta-titulo { font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin: 0 0 0.75rem 0; }
+
+/* Cifras (números grandes) */
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+.cifra { background: #fff; border-radius: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 1.25rem; }
+.cifra-titulo { font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin: 0 0 0.5rem 0; }
+.cifra-valor { font-size: 2rem; font-weight: 800; color: #111827; }
+.cifra-ingresos .cifra-valor { color: #059669; }
+.cifra-gastos .cifra-valor { color: #dc2626; }
+.cifra-saldo .cifra-valor { color: #2563eb; }
+
+/* Barras de progreso */
+.barra-progreso { height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; margin-top: 0.5rem; }
+.barra-progreso .relleno { height: 100%; background: #2563eb; width: 0%; transition: width 0.6s ease; }
+.barra-progreso .relleno.verde { background: #059669; }
+.barra-progreso .relleno.rojo { background: #dc2626; }
+
+/* Alertas */
+.alerta { padding: 0.875rem 1rem; border-radius: 0.5rem; margin-bottom: 1rem; font-weight: 600; font-size: 0.95rem; }
+.alerta.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* Formulario */
+.formulario-titulo { font-size: 1.125rem; font-weight: 700; margin: 0 0 1rem 0; }
+.campo { margin-bottom: 0.875rem; }
+.campo-etiqueta { display: block; font-size: 0.875rem; font-weight: 600; color: #374151; margin-bottom: 0.375rem; }
+.campo-input, .campo-select { width: 100%; padding: 0.5625rem 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem; font-size: 1rem; color: #111827; background: #fff; }
+.campo-input:focus, .campo-select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+.fila-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.875rem; }
+.boton-guardar { background: #111827; color: #fff; border: none; padding: 0.625rem 1.25rem; border-radius: 0.5rem; font-weight: 700; font-size: 1rem; cursor: pointer; display: inline-block; }
+.boton-guardar:hover { background: #374151; }
+.boton-guardar:active { transform: translateY(0); }
+
+/* Etiquetas de color */
+.etiqueta { display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.1875rem 0.5rem; border-radius: 9999px; }
+.tipo-ingreso { background: #d1fae5; color: #065f46; }
+.tipo-gasto { background: #fee2e2; color: #991b1b; }
+
+/* Lista de movimientos */
+.lista-titulo { font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; padding: 0.875rem 1.25rem; margin: 0; border-bottom: 1px solid #e5e7eb; }
+.movimiento { display: grid; grid-template-columns: 140px 1fr 130px 150px 130px; gap: 0.5rem; align-items: center; padding: 0.75rem 1.25rem; border-bottom: 1px solid #f3f4f6; }
+.movimiento:last-child { border-bottom: none; }
+.movimiento-fecha { font-size: 0.875rem; color: #6b7280; font-weight: 600; }
+.movimiento-desc { font-weight: 600; color: #111827; }
+.movimiento-valor { font-weight: 700; text-align: right; }
+.movimiento-valor.ingreso { color: #059669; }
+.movimiento-valor.gasto { color: #dc2626; }
+.movimiento-categoria { font-size: 0.8rem; color: #4b5563; text-align: right; }
+.movimiento-tipo { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; padding: 0.1875rem 0.5rem; border-radius: 9999px; }
+.movimiento-tipo.ingreso { background: #d1fae5; color: #065f46; }
+.movimiento-tipo.gasto { background: #fee2e2; color: #991b1b; }
+.vacio { text-align: center; padding: 2rem 1rem; color: #6b7280; }
+
+/* Responsive: celular */
+@media (max-width: 640px) {
+    .contenido { padding: 1rem 1rem; }
+    .encabezado { padding: 0.875rem 1rem; }
+    .movimiento { grid-template-columns: 1fr; gap: 0.5rem; }
+    .movimiento-valor, .movimiento-categoria { text-align: left; }
+    .fila-dos { grid-template-columns: 1fr; }
+    .cifras { grid-template-columns: 1fr; }
+    .navegacion { margin-left: 0; margin-top: 0.75rem; width: 100%; justify-content: flex-start; }
+}
+
+/* ===== Historia 2: importación de extracto y clasificación ===== */
+.alerta.exito { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.titulo-pagina { font-size: 1.25rem; font-weight: 800; color: #111827; margin: 0 0 0.25rem 0; }
+.subtitulo { margin: 0; color: #6b7280; }
+.acciones-pagina { margin: 0 0 1.25rem 0; }
+.boton-enlace { color: #2563eb; font-weight: 700; text-decoration: none; }
+.boton-enlace:hover { text-decoration: underline; }
+.ayuda { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 0.875rem 1rem; margin-bottom: 1rem; font-size: 0.9rem; color: #374151; }
+.ayuda p { margin: 0 0 0.5rem 0; }
+.ayuda p:last-of-type { margin-bottom: 0; }
+.ejemplo { background: #111827; color: #e5e7eb; border-radius: 0.5rem; padding: 0.75rem 1rem; font-size: 0.8rem; overflow-x: auto; margin: 0.75rem 0 0 0; }
+.campo-archivo { width: 100%; font-size: 0.95rem; padding: 0.625rem; border: 1px dashed #9ca3af; border-radius: 0.5rem; background: #f9fafb; color: #111827; }
+.clasificar-item { display: grid; gap: 0.75rem; padding: 0.875rem 1.25rem; border-bottom: 1px solid #f3f4f6; }
+.clasificar-item:last-child { border-bottom: none; }
+.clasificar-datos { display: grid; grid-template-columns: 110px 1fr 120px 90px; gap: 0.5rem; align-items: center; }
+.clasificar-form { display: flex; gap: 0.5rem; align-items: center; }
+.clasificar-form .campo-select { flex: 1; width: auto; min-width: 0; }
+.boton-clasificar { background: #2563eb; color: #fff; border: none; padding: 0.5625rem 1rem; border-radius: 0.5rem; font-weight: 700; font-size: 0.95rem; cursor: pointer; white-space: nowrap; }
+.boton-clasificar:hover { background: #1d4ed8; }
+@media (max-width: 640px) {
+    .clasificar-datos { grid-template-columns: 1fr; }
+    .clasificar-form { flex-direction: column; align-items: stretch; }
+    .boton-clasificar { width: 100%; }
+}

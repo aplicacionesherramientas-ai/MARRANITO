@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+{% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+{% if not (error and categoria == "error") %}
+<div class="alerta {{ categoria }}">{{ mensaje }}</div>
+{% endif %}
+{% endfor %}
+
+<section class="cabecera-pagina tarjeta">
+    <h1 class="titulo-pagina">Importar extracto</h1>
+    <p class="subtitulo">Sube el CSV de tu banco. Los movimientos quedan "por clasificar" hasta que les asignes una categoría.</p>
+</section>
+
+<p class="acciones-pagina">
+    <a class="boton-enlace" href="{{ url_for('movimientos.ver_movimientos') }}">&larr; Volver a movimientos</a>
+</p>
+
+<section class="tarjeta formulario">
+    <h2 class="formulario-titulo">Subir extracto CSV</h2>
+    <div class="ayuda">
+        <p>El archivo debe usar <strong>punto y coma (;)</strong> como separador y tener las columnas <strong>fecha; descripcion; valor; saldo</strong>.</p>
+        <p>Fecha en formato AAAA-MM-DD (por ejemplo 2026-12-01). Valor con <strong>punto</strong> decimal (por ejemplo -85000.50).</p>
+        <p>Los valores negativos son gastos y los positivos son ingresos.</p>
+        <pre class="ejemplo">fecha;descripcion;valor;saldo
+2026-12-01;Mercado Exito;-85000.50;1200000.00
+2026-12-02;Nomina;3000000.00;4200000.00</pre>
+    </div>
+    <form method="post" action="{{ url_for('importar.subir_csv') }}" enctype="multipart/form-data">
+        <div class="campo">
+            <label class="campo-etiqueta" for="archivo">Archivo CSV del extracto</label>
+            <input class="campo-archivo" type="file" id="archivo" name="archivo" accept=".csv,text/csv">
+        </div>
+        <button class="boton-guardar" type="submit">Importar extracto</button>
+    </form>
+</section>
+
+<section class="tarjeta lista">
+    <h2 class="lista-titulo">Por clasificar</h2>
+    {% if por_clasificar %}
+    <div class="clasificar-lista">
+        {% for m in por_clasificar %}
+        <article class="clasificar-item">
+            <div class="clasificar-datos">
+                <span class="movimiento-fecha">{{ m.fecha }}</span>
+                <span class="movimiento-desc">{{ m.descripcion }}</span>
+                <span class="movimiento-valor {{ m.tipo }}">${{ "%.2f"|format(m.valor) }}</span>
+                <span class="etiqueta tipo-{{ m.tipo }}">{{ m.tipo }}</span>
+            </div>
+            <form class="clasificar-form" method="post" action="{{ url_for('importar.clasificar_movimiento') }}">
+                <input type="hidden" name="id" value="{{ m.id }}">
+                <select class="campo-select" name="categoria" aria-label="Categoría de {{ m.descripcion }}">
+                    <option value="">Elige una categoría</option>
+                    {% for cat in categorias %}
+                    <option value="{{ cat }}">{{ cat }}</option>
+                    {% endfor %}
+                </select>
+                <button class="boton-clasificar" type="submit">Asignar</button>
+            </form>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="vacio">No hay movimientos por clasificar. Sube un extracto para empezar.</div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% set nombres_mes = {"01": "Enero", "02": "Febrero", "03": "Marzo", "04": "Abril", "05": "Mayo", "06": "Junio", "07": "Julio", "08": "Agosto", "09": "Septiembre", "10": "Octubre", "11": "Noviembre", "12": "Diciembre"} %}
+{% set partes = mes.split("-") %}
+{% set mes_nombre = nombres_mes[partes[1]] ~ " " ~ partes[0] %}
+
+{% block contenido %}
+<section class="cabecera-pagina tarjeta">
+    <h1 class="titulo-pagina" style="margin: 0 0 0.25rem 0; font-size: 1.25rem; color: #111827;">Movimientos del mes</h1>
+    <p class="subtitulo" style="margin: 0; color: #6b7280;">{{ mes_nombre }}</p>
+</section>
+
+<p class="acciones-pagina">
+    <a class="boton-enlace" href="{{ url_for('importar.ver_importar') }}">Importar extracto CSV &rarr;</a>
+</p>
+
+{% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+{% if not (error and categoria == "error") %}
+<div class="alerta {{ categoria }}">{{ mensaje }}</div>
+{% endif %}
+{% endfor %}
+
+<div class="cifras">
+    <div class="cifra cifra-ingresos">
+        <div class="cifra-titulo">Total de ingresos del mes</div>
+        <div class="cifra-valor">${{ "%.2f"|format(total_ingresos) }}</div>
+    </div>
+</div>
+
+{% if error %}
+<div class="alerta error">{{ error }}</div>
+{% endif %}
+
+<section class="tarjeta formulario">
+    <h2 class="formulario-titulo">Registrar ingreso o gasto</h2>
+    <form method="post" action="{{ url_for('movimientos.guardar_movimiento') }}">
+        <input type="hidden" name="mes" value="{{ mes }}">
+        <div class="fila-dos">
+            <div class="campo">
+                <label class="campo-etiqueta" for="tipo">Tipo</label>
+                <select class="campo-select" id="tipo" name="tipo">
+                    <option value="ingreso" {% if formulario.tipo == "ingreso" %}selected{% endif %}>Ingreso</option>
+                    <option value="gasto" {% if formulario.tipo != "ingreso" %}selected{% endif %}>Gasto</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label class="campo-etiqueta" for="fecha">Fecha</label>
+                <input class="campo-input" type="date" id="fecha" name="fecha" value="{{ formulario.fecha }}">
+            </div>
+        </div>
+        <div class="campo">
+            <label class="campo-etiqueta" for="descripcion">Descripción</label>
+            <input class="campo-input" type="text" id="descripcion" name="descripcion" placeholder="Ej. Mercado del s&aacute;bado" value="{{ formulario.descripcion }}">
+        </div>
+        <div class="fila-dos">
+            <div class="campo">
+                <label class="campo-etiqueta" for="valor">Valor ($)</label>
+                <input class="campo-input" type="number" id="valor" name="valor" step="0.01" min="0" placeholder="0.00" value="{{ formulario.valor }}">
+            </div>
+            <div class="campo">
+                <label class="campo-etiqueta" for="categoria">Categoría</label>
+                <select class="campo-select" id="categoria" name="categoria">
+                    <option value="" {% if not formulario.categoria %}selected{% endif %}>Elige una categoría</option>
+                    {% for cat in categorias %}
+                    <option value="{{ cat }}" {% if formulario.categoria == cat %}selected{% endif %}>{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <button class="boton-guardar" type="submit">Guardar movimiento</button>
+    </form>
+</section>
+
+<section class="tarjeta lista">
+    <h2 class="lista-titulo">Movimientos de {{ mes_nombre }}</h2>
+    {% if movimientos %}
+    <div class="movimientos-list">
+        {% for m in movimientos %}
+        <div class="movimiento">
+            <span class="movimiento-fecha">{{ m.fecha }}</span>
+            <span class="movimiento-desc">{{ m.descripcion }}</span>
+            <span class="movimiento-valor {{ m.tipo }}">${{ "%.2f"|format(m.valor) }}</span>
+            <span class="movimiento-categoria">{{ m.categoria }}</span>
+            <span class="movimiento-tipo {{ m.tipo }}">{{ m.tipo }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="vacio">No hay movimientos registrados este mes.</div>
+    {% endif %}
+</section>
+{% endblock %}

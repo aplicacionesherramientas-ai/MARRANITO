@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marranito · Control financiero personal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="encabezado-contenido">
+            <a href="{{ url_for('movimientos.ver_movimientos') }}" class="marca">Marranito</a>
+            <nav class="navegacion">
+                <a href="{{ url_for('movimientos.ver_movimientos') }}" class="nav-link activo">Movimientos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenido">
+        {% if error %}
+        <div class="alerta error">{{ error }}</div>
+        {% endif %}
+        {% block contenido %}{% endblock %}
+    </main>
+
+    <footer class="pie">
+        <p>App de control financiero personal &middot; Sin usuarios ni contraseñas</p>
+    </footer>
+</body>
+</html>
